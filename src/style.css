@@ -63,3 +63,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f3ecdf 68%,#e9decc
 .detail strong{font-family:'Playfair Display',serif;color:#573d30}
 .footer{color:#9a876e;font-family:'Libre Baskerville',serif}
 @media(max-width:600px){.reading-test{padding:20px}.passage{padding:20px 18px;font-size:14px;line-height:1.9}.hero h1{letter-spacing:-.8px}}
+
+.editor-actions{display:flex;justify-content:flex-start;margin-top:16px}
+.editor-actions .btn:disabled{opacity:.45;cursor:not-allowed}
