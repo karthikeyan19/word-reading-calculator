@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#f7f0e6"/>
+  <text x="28" y="91" font-family="Georgia, 'Times New Roman', serif" font-size="100" font-weight="bold" fill="#43251c">S</text>
+  <path d="M68 103C73 76 91 49 111 34C109 58 98 77 80 88C75 92 71 98 68 103Z" fill="#b84d2d"/>
+  <path d="M70 100C80 78 92 59 108 42" fill="none" stroke="#f7f0e6" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M68 103C56 101 44 103 29 111" fill="none" stroke="#43251c" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
