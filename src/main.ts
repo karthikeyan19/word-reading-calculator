@@ -1,4 +1,8 @@
-import { createApp } from 'vue'
-import App from './App.vue'
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
 import './style.css'
-createApp(App).mount('#app')
+
+ReactDOM.createRoot(document.getElementById('app')!).render(
+  <React.StrictMode><App /></React.StrictMode>,
+)
