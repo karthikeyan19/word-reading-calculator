@@ -13,3 +13,8 @@
 .reading-result strong{font:800 30px Manrope;margin:5px 0}
 .reading-result span{font-size:13px}
 @media(max-width:600px){.reading-head{align-items:flex-start}.reading-clock{font-size:22px}.passage{padding:16px;font-size:15px}}
+
+.tool-tabs{display:flex;justify-content:center;gap:8px;margin:-12px auto 22px;padding:5px;background:#e9edf5;border-radius:13px;width:max-content;max-width:100%}
+.tool-tabs button{border:0;background:transparent;color:#69758a;padding:11px 22px;border-radius:9px;font-weight:700;cursor:pointer}
+.tool-tabs button.active{background:#fff;color:#ef6757;box-shadow:0 2px 8px #23395b12}
+@media(max-width:420px){.tool-tabs{width:100%}.tool-tabs button{flex:1;padding:11px 8px}}
