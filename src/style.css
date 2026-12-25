@@ -156,3 +156,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f3ecdf 68%,#e9decc
 .brand-meter{color:var(--accent);font-size:32px}
 .score-card-brand{font-size:20px;letter-spacing:1px}
 .score-card-brand span{color:#f3cf58}
+
+.brand{display:flex;align-items:center;gap:9px}
+.brand-icon{width:34px;height:34px;display:block;border-radius:9px;object-fit:cover}
