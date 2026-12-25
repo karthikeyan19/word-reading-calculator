@@ -50,7 +50,7 @@ export default function App() {
     gradient.addColorStop(0, '#211e12'); gradient.addColorStop(1, '#49352a')
     ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 630)
     ctx.fillStyle = '#f3cf58'; ctx.fillRect(72, 76, 8, 478)
-    ctx.fillStyle = '#f7edcf'; ctx.font = '700 30px Arial'; ctx.fillText('WORDMETER', 112, 112)
+    ctx.fillStyle = '#f7edcf'; ctx.font = '700 30px Arial'; ctx.fillText('SCRIBE', 112, 112)
     ctx.fillStyle = '#d9c9a7'; ctx.font = '500 24px Arial'; ctx.fillText('MY READING SPEED', 112, 190)
     ctx.fillStyle = '#f3cf58'; ctx.font = '800 150px Arial'; ctx.fillText(String(scoreWpm), 105, 365)
     ctx.font = '700 42px Arial'; ctx.fillText('WPM', 470, 360)
@@ -81,7 +81,7 @@ export default function App() {
     setCopied(true); window.setTimeout(() => setCopied(false), 1600)
   }
   return <div className="shell">
-    <header className="top"><div className="brand"><span className="brand-word">Word</span><span className="brand-meter">Meter</span></div><div className="header-right"><div className="theme-switch" role="group" aria-label="Choose colour theme"><button className={theme === 'white' ? 'selected' : ''} onClick={() => setTheme('white')} aria-label="White theme" title="White theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')} aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button><button className={theme === 'night' ? 'selected' : ''} onClick={() => setTheme('night')} aria-label="Night reading theme" title="Night reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg></button></div><span className="pill">Free · No sign-up</span></div></header>
+    <header className="top"><div className="brand"><span className="brand-word">scribe</span><span className="brand-meter">.</span></div><div className="header-right"><div className="theme-switch" role="group" aria-label="Choose colour theme"><button className={theme === 'white' ? 'selected' : ''} onClick={() => setTheme('white')} aria-label="White theme" title="White theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')} aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button><button className={theme === 'night' ? 'selected' : ''} onClick={() => setTheme('night')} aria-label="Night reading theme" title="Night reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg></button></div><span className="pill">Free · No sign-up</span></div></header>
     <section className="hero"><h1>Word Counter</h1><p>Count words, characters and reading time.</p></section>
     <nav className="tool-tabs" aria-label="Calculator tools">
       <button className={activeTab === 'counter' ? 'active' : ''} onClick={() => setActiveTab('counter')}>Word counter</button>
@@ -111,7 +111,7 @@ export default function App() {
         <section className="score-share">
           <div className="score-share-heading"><div><div className="eyebrow">YOUR RESULT CARD</div><h3>Share your reading score</h3><p>Preview your score card, then download it or share your result.</p></div></div>
           <div className="score-card-preview">
-            <div className="score-card-brand">WORD<span>METER</span></div>
+            <div className="score-card-brand">SCRIBE<span>.</span></div>
             <div className="score-card-kicker">MY READING SPEED</div>
             <div className="score-card-number">{scoreWpm}<small>WPM</small></div>
             <div className="score-card-meta"><span>Time <b>{clock(resultSeconds)}</b></span><span>Passage <b>{passageWords} words</b></span></div>
@@ -130,6 +130,6 @@ export default function App() {
     </section>}
     {activeTab === 'counter' && <div className="details"><div className="detail"><strong>{sentences}</strong><span>Sentences</span></div><div className="detail"><strong>{paragraphs}</strong><span>Paragraphs</span></div><div className="detail"><strong>{words ? (words / Math.max(1, paragraphs)).toFixed(1) : '0'}</strong><span>Words / paragraph</span></div><button className="detail" style={{textAlign:'left',border:'1px solid #e9edf3',cursor:'pointer'}} onClick={copy}><strong>{copied ? 'Copied!' : 'Copy stats'}</strong><span>Copy your results</span></button></div>
     }
-    <footer className="footer">WordMeter · A simple word counter and reading speed test.</footer>
+    <footer className="footer">Scribe · Words have a story.</footer>
   </div>
 }
