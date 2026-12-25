@@ -17,7 +17,7 @@ export default function App() {
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [elapsed, setElapsed] = useState(0)
   const [resultSeconds, setResultSeconds] = useState<number | null>(null)
-  const passageWords = readingPassage.trim().split(/\s+/).length
+  const passageWords = testPassage.trim().split(/\s+/).length
   useEffect(() => {
     if (startedAt === null) return
     const tick = () => setElapsed(Math.floor((Date.now() - startedAt) / 1000))
