@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+
+const readingPassage = "A good book can take us to places we have never visited and introduce us to people we may never meet. Reading regularly helps us learn new ideas, improve our vocabulary, and understand the world from different perspectives. Even a few minutes of focused reading each day can become a valuable habit. The important thing is to choose something that interests you and enjoy the process without rushing through every page.";
 
 function duration(words: number, wpm: number) {
   const seconds = Math.ceil(words / Math.max(1, wpm) * 60)
@@ -10,6 +12,19 @@ export default function App() {
   const [readingWpm, setReadingWpm] = useState(225)
   const [speakingWpm, setSpeakingWpm] = useState(130)
   const [copied, setCopied] = useState(false)
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [elapsed, setElapsed] = useState(0)
+  const [resultSeconds, setResultSeconds] = useState<number | null>(null)
+  const passageWords = readingPassage.trim().split(/\s+/).length
+  useEffect(() => {
+    if (startedAt === null) return
+    const tick = () => setElapsed(Math.floor((Date.now() - startedAt) / 1000))
+    tick()
+    const timer = window.setInterval(tick, 250)
+    return () => window.clearInterval(timer)
+  }, [startedAt])
+  const clock = (seconds: number) =>
+    `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
   const words = useMemo(() => { const value = text.trim(); return value ? (value.match(/\S+/g) ?? []).length : 0 }, [text])
   const characters = text.length
   const noSpaces = text.replace(/\s/g, '').length
@@ -26,6 +41,21 @@ export default function App() {
       <aside className="stats"><section className="panel"><div className="label">WORD COUNT</div><div className="number">{words.toLocaleString()}</div><div className="muted">words in your text</div><div className="statgrid"><div><strong>{characters.toLocaleString()}</strong><small>Characters</small></div><div><strong>{noSpaces.toLocaleString()}</strong><small>No spaces</small></div></div></section>
         <section className="panel"><div className="label">TIME ESTIMATES</div><div className="time"><span>Reading time</span><strong>{duration(words, readingWpm)}</strong></div><div className="speed"><label>Reading speed <b>{readingWpm} WPM</b></label><input type="range" min="100" max="500" step="5" value={readingWpm} onChange={e => setReadingWpm(Number(e.target.value))}/></div><div className="time"><span>Speaking time</span><strong>{duration(words, speakingWpm)}</strong></div><div className="speed"><label>Speaking speed <b>{speakingWpm} WPM</b></label><input type="range" min="80" max="220" step="5" value={speakingWpm} onChange={e => setSpeakingWpm(Number(e.target.value))}/></div></section></aside>
     </div>
+    <section className="panel reading-test">
+      <div className="reading-head">
+        <div><div className="eyebrow">PRACTICE & MEASURE</div><h2>Reading speed test</h2><p>Read this paragraph at your natural pace. Start the timer and stop when you finish.</p></div>
+        <strong className="reading-clock">{clock(elapsed)}</strong>
+      </div>
+      <div className="passage">{readingPassage}</div>
+      <div className="reading-meta">{passageWords} words</div>
+      <div className="reading-actions">
+        {startedAt === null
+          ? <button className="btn" onClick={() => { setElapsed(0); setResultSeconds(null); setStartedAt(Date.now()) }}>{resultSeconds === null ? 'Start reading' : 'Try again'}</button>
+          : <button className="btn" onClick={() => { const seconds = Math.max(1, Math.ceil((Date.now() - startedAt) / 1000)); setElapsed(seconds); setResultSeconds(seconds); setStartedAt(null) }}>Finish reading</button>}
+        {resultSeconds !== null && <button className="btn secondary" onClick={() => { setElapsed(0); setResultSeconds(null) }}>Reset</button>}
+      </div>
+      {resultSeconds !== null && <div className="reading-result"><small>YOUR READING SPEED</small><strong>{Math.round(passageWords / (resultSeconds / 60))} WPM</strong><span>Time taken: {clock(resultSeconds)}</span></div>}
+    </section>
     <div className="details"><div className="detail"><strong>{sentences}</strong><span>Sentences</span></div><div className="detail"><strong>{paragraphs}</strong><span>Paragraphs</span></div><div className="detail"><strong>{words ? (words / Math.max(1, paragraphs)).toFixed(1) : '0'}</strong><span>Words / paragraph</span></div><button className="detail" style={{textAlign:'left',border:'1px solid #e9edf3',cursor:'pointer'}} onClick={copy}><strong>{copied ? 'Copied!' : 'Copy stats'}</strong><span>Copy your results</span></button></div>
     <footer className="footer">Useful little tools for everyday life. · Made to keep things simple.</footer>
   </div>
