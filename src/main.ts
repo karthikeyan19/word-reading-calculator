@@ -4,5 +4,5 @@ import App from './App'
 import './style.css'
 
 ReactDOM.createRoot(document.getElementById('app')!).render(
-  <React.StrictMode><App /></React.StrictMode>,
+  React.createElement(React.StrictMode, null, React.createElement(App)),
 )
