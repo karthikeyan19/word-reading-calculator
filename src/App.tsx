@@ -38,6 +38,44 @@ export default function App() {
   const noSpaces = text.replace(/\s/g, '').length
   const sentences = useMemo(() => { const matches = text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g); return matches ? matches.filter(s => s.trim()).length : 0 }, [text])
   const paragraphs = text.trim() ? text.trim().split(/\n\s*\n/).filter(p => p.trim()).length : 0
+  const scoreWpm = resultSeconds !== null ? Math.round(passageWords / (resultSeconds / 60)) : 0
+  const scoreCaption = 'I just completed a reading speed test: ' + scoreWpm + ' WPM in ' + clock(resultSeconds ?? 0) + '! Test your reading speed: https://karthikeyan19.github.io/word-reading-calculator/'
+  function downloadScoreImage() {
+    if (resultSeconds === null) return
+    const canvas = document.createElement('canvas')
+    canvas.width = 1200; canvas.height = 630
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    const gradient = ctx.createLinearGradient(0, 0, 1200, 630)
+    gradient.addColorStop(0, '#211e12'); gradient.addColorStop(1, '#49352a')
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 630)
+    ctx.fillStyle = '#f3cf58'; ctx.fillRect(72, 76, 8, 478)
+    ctx.fillStyle = '#f7edcf'; ctx.font = '700 30px Arial'; ctx.fillText('EVERYDAY TOOLS', 112, 112)
+    ctx.fillStyle = '#d9c9a7'; ctx.font = '500 24px Arial'; ctx.fillText('MY READING SPEED', 112, 190)
+    ctx.fillStyle = '#f3cf58'; ctx.font = '800 150px Arial'; ctx.fillText(String(scoreWpm), 105, 365)
+    ctx.font = '700 42px Arial'; ctx.fillText('WPM', 470, 360)
+    ctx.fillStyle = '#f7edcf'; ctx.font = '500 28px Arial'
+    ctx.fillText('Time: ' + clock(resultSeconds), 112, 445); ctx.fillText('Passage: ' + passageWords.toLocaleString() + ' words', 430, 445)
+    ctx.fillStyle = '#d9c9a7'; ctx.font = '500 22px Arial'; ctx.fillText('Take the test yourself', 112, 535)
+    ctx.fillStyle = '#f3cf58'; ctx.font = '600 22px Arial'; ctx.fillText('karthikeyan19.github.io/word-reading-calculator', 390, 535)
+    canvas.toBlob(blob => {
+      if (!blob) return
+      const url = URL.createObjectURL(blob); const link = document.createElement('a')
+      link.href = url; link.download = 'my-reading-speed-score.png'; link.click(); URL.revokeObjectURL(url)
+    }, 'image/png')
+  }
+  function shareScore(network: 'x' | 'facebook' | 'threads' | 'instagram') {
+    if (network === 'instagram') {
+      downloadScoreImage(); navigator.clipboard?.writeText(scoreCaption).catch(() => {})
+      window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer'); return
+    }
+    const urls = {
+      x: 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(scoreCaption),
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://karthikeyan19.github.io/word-reading-calculator/') + '&quote=' + encodeURIComponent(scoreCaption),
+      threads: 'https://www.threads.net/intent/post?text=' + encodeURIComponent(scoreCaption)
+    }
+    window.open(urls[network], '_blank', 'noopener,noreferrer')
+  }
   async function copy() {
     await navigator.clipboard.writeText(`Words: ${words}\nCharacters: ${characters}\nCharacters without spaces: ${noSpaces}\nSentences: ${sentences}\nParagraphs: ${paragraphs}\nReading time: ${duration(words, readingWpm)}\nSpeaking time: ${duration(words, speakingWpm)}`)
     setCopied(true); window.setTimeout(() => setCopied(false), 1600)
@@ -68,7 +106,27 @@ export default function App() {
           : <button className="btn" onClick={() => { const seconds = Math.max(1, Math.ceil((Date.now() - startedAt) / 1000)); setElapsed(seconds); setResultSeconds(seconds); setStartedAt(null) }}>Finish reading</button>}
         {resultSeconds !== null && <button className="btn secondary" onClick={() => { setElapsed(0); setResultSeconds(null) }}>Reset</button>}
       </div>
-      {resultSeconds !== null && <div className="reading-result"><small>YOUR READING SPEED</small><strong>{Math.round(passageWords / (resultSeconds / 60))} WPM</strong><span>Time taken: {clock(resultSeconds)}</span></div>}
+      {resultSeconds !== null && <>
+        <div className="reading-result"><small>YOUR READING SPEED</small><strong>{scoreWpm} WPM</strong><span>Time taken: {clock(resultSeconds)}</span></div>
+        <section className="score-share">
+          <div className="score-share-heading"><div><div className="eyebrow">YOUR RESULT CARD</div><h3>Share your reading score</h3><p>Preview your score card, then download it or share your result.</p></div></div>
+          <div className="score-card-preview">
+            <div className="score-card-brand">everyday<span>tools</span></div>
+            <div className="score-card-kicker">MY READING SPEED</div>
+            <div className="score-card-number">{scoreWpm}<small>WPM</small></div>
+            <div className="score-card-meta"><span>Time <b>{clock(resultSeconds)}</b></span><span>Passage <b>{passageWords} words</b></span></div>
+            <div className="score-card-footer">Take the test yourself · karthikeyan19.github.io/word-reading-calculator</div>
+          </div>
+          <button className="btn score-download" onClick={downloadScoreImage}>Download score image</button>
+          <div className="share-buttons">
+            <button className="share-btn" onClick={() => shareScore('x')}>𝕏 <span>Share on X</span></button>
+            <button className="share-btn" onClick={() => shareScore('facebook')}>f <span>Facebook</span></button>
+            <button className="share-btn" onClick={() => shareScore('instagram')}>◎ <span>Instagram</span></button>
+            <button className="share-btn" onClick={() => shareScore('threads')}>@ <span>Threads</span></button>
+          </div>
+          <p className="share-note">Instagram: the score image downloads and your caption is copied. Add the image to your Instagram post or story.</p>
+        </section>
+      </>}
     </section>}
     {activeTab === 'counter' && <div className="details"><div className="detail"><strong>{sentences}</strong><span>Sentences</span></div><div className="detail"><strong>{paragraphs}</strong><span>Paragraphs</span></div><div className="detail"><strong>{words ? (words / Math.max(1, paragraphs)).toFixed(1) : '0'}</strong><span>Words / paragraph</span></div><button className="detail" style={{textAlign:'left',border:'1px solid #e9edf3',cursor:'pointer'}} onClick={copy}><strong>{copied ? 'Copied!' : 'Copy stats'}</strong><span>Copy your results</span></button></div>
     }
