@@ -114,3 +114,18 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f3ecdf 68%,#e9decc
 :root[data-theme="night"] .btn{color:#211e12}
 :root[data-theme="night"] .tool-tabs button.active{color:#f3cf58}
 @media(max-width:520px){.header-right{gap:8px}.theme-switch button{width:31px;height:31px}.pill{display:none}}
+
+/* Compact utility header: bring the editor above the fold */
+.shell{padding-top:20px}
+.top{margin-bottom:22px;padding-bottom:12px}
+.hero{margin:0 auto 18px}
+.hero h1{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.7px}
+.hero p{font-size:13px;line-height:1.45;margin:6px auto 0}
+.tool-tabs{margin:0 auto 16px}
+@media(max-width:760px){
+  .shell{padding-top:14px}
+  .top{margin-bottom:18px}
+  .hero{margin-bottom:14px}
+  .hero h1{font-size:27px}
+  .hero p{font-size:12px}
+}
