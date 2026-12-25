@@ -24,6 +24,7 @@ export default function App() {
     document.body.setAttribute('data-theme', theme)
     localStorage.setItem('reading-theme', theme)
   }, [theme])
+  useEffect(() => {
     if (startedAt === null) return
     const tick = () => setElapsed(Math.floor((Date.now() - startedAt) / 1000))
     tick()
