@@ -8,6 +8,7 @@ function duration(words: number, wpm: number) {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState<'white' | 'dark' | 'night'>(() => (localStorage.getItem('reading-theme') as 'white' | 'dark' | 'night') || 'white')
   const [text, setText] = useState('')
   const [readingWpm, setReadingWpm] = useState(225)
   const [speakingWpm, setSpeakingWpm] = useState(130)
@@ -37,7 +38,7 @@ export default function App() {
     setCopied(true); window.setTimeout(() => setCopied(false), 1600)
   }
   return <div className="shell">
-    <header className="top"><div className="brand">everyday<span>tools</span></div><span className="pill">Free · No sign-up</span></header>
+    <header className="top"><div className="brand">everyday<span>tools</span></div><div className="header-right"><div className="theme-switch" role="group" aria-label="Choose colour theme"><button className={theme === 'white' ? 'selected' : ''} onClick={() => setTheme('white')} aria-label="White theme" title="White theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')} aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button><button className={theme === 'night' ? 'selected' : ''} onClick={() => setTheme('night')} aria-label="Night reading theme" title="Night reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg></button></div><span className="pill">Free · No sign-up</span></div></header>
     <section className="hero"><div className="eyebrow">WRITING TOOL</div><h1>Word counter & <span>reading time</span></h1><p>Understand your text at a glance. Count words, check reading time and get the details that matter.</p></section>
     <nav className="tool-tabs" aria-label="Calculator tools">
       <button className={activeTab === 'counter' ? 'active' : ''} onClick={() => setActiveTab('counter')}>Word counter</button>
