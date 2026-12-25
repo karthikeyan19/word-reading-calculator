@@ -1,0 +1,32 @@
+import { useMemo, useState } from 'react'
+
+function duration(words: number, wpm: number) {
+  const seconds = Math.ceil(words / Math.max(1, wpm) * 60)
+  return seconds < 60 ? `${seconds} sec` : `${Math.floor(seconds / 60)} min${seconds % 60 ? ` ${seconds % 60} sec` : ''}`
+}
+
+export default function App() {
+  const [text, setText] = useState('')
+  const [readingWpm, setReadingWpm] = useState(225)
+  const [speakingWpm, setSpeakingWpm] = useState(130)
+  const [copied, setCopied] = useState(false)
+  const words = useMemo(() => { const value = text.trim(); return value ? (value.match(/\\S+/g) ?? []).length : 0 }, [text])
+  const characters = text.length
+  const noSpaces = text.replace(/\\s/g, '').length
+  const sentences = useMemo(() => { const matches = text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g); return matches ? matches.filter(s => s.trim()).length : 0 }, [text])
+  const paragraphs = text.trim() ? text.trim().split(/\\n\\s*\\n/).filter(p => p.trim()).length : 0
+  async function copy() {
+    await navigator.clipboard.writeText(`Words: ${words}\\nCharacters: ${characters}\\nCharacters without spaces: ${noSpaces}\\nSentences: ${sentences}\\nParagraphs: ${paragraphs}\\nReading time: ${duration(words, readingWpm)}\\nSpeaking time: ${duration(words, speakingWpm)}`)
+    setCopied(true); window.setTimeout(() => setCopied(false), 1600)
+  }
+  return <div className="shell">
+    <header className="top"><div className="brand">everyday<span>tools</span></div><span className="pill">Free · No sign-up</span></header>
+    <section className="hero"><div className="eyebrow">WRITING TOOL</div><h1>Word counter & <span>reading time</span></h1><p>Understand your text at a glance. Count words, check reading time and get the details that matter.</p></section>
+    <div className="layout"><section className="panel editor"><div className="label">Your text</div><textarea value={text} onChange={e => setText(e.target.value)} placeholder="Start typing or paste your text here…" spellCheck /><div className="muted">{characters.toLocaleString()} characters · Text stays in your browser</div></section>
+      <aside className="stats"><section className="panel"><div className="label">WORD COUNT</div><div className="number">{words.toLocaleString()}</div><div className="muted">words in your text</div><div className="statgrid"><div><strong>{characters.toLocaleString()}</strong><small>Characters</small></div><div><strong>{noSpaces.toLocaleString()}</strong><small>No spaces</small></div></div></section>
+        <section className="panel"><div className="label">TIME ESTIMATES</div><div className="time"><span>Reading time</span><strong>{duration(words, readingWpm)}</strong></div><div className="speed"><label>Reading speed <b>{readingWpm} WPM</b></label><input type="range" min="100" max="500" step="5" value={readingWpm} onChange={e => setReadingWpm(Number(e.target.value))}/></div><div className="time"><span>Speaking time</span><strong>{duration(words, speakingWpm)}</strong></div><div className="speed"><label>Speaking speed <b>{speakingWpm} WPM</b></label><input type="range" min="80" max="220" step="5" value={speakingWpm} onChange={e => setSpeakingWpm(Number(e.target.value))}/></div></section></aside>
+    </div>
+    <div className="details"><div className="detail"><strong>{sentences}</strong><span>Sentences</span></div><div className="detail"><strong>{paragraphs}</strong><span>Paragraphs</span></div><div className="detail"><strong>{words ? (words / Math.max(1, paragraphs)).toFixed(1) : '0'}</strong><span>Words / paragraph</span></div><button className="detail" style={{textAlign:'left',border:'1px solid #e9edf3',cursor:'pointer'}} onClick={copy}><strong>{copied ? 'Copied!' : 'Copy stats'}</strong><span>Copy your results</span></button></div>
+    <footer className="footer">Useful little tools for everyday life. · Made to keep things simple.</footer>
+  </div>
+}
