@@ -10,13 +10,13 @@ export default function App() {
   const [readingWpm, setReadingWpm] = useState(225)
   const [speakingWpm, setSpeakingWpm] = useState(130)
   const [copied, setCopied] = useState(false)
-  const words = useMemo(() => { const value = text.trim(); return value ? (value.match(/\\S+/g) ?? []).length : 0 }, [text])
+  const words = useMemo(() => { const value = text.trim(); return value ? (value.match(/\S+/g) ?? []).length : 0 }, [text])
   const characters = text.length
-  const noSpaces = text.replace(/\\s/g, '').length
+  const noSpaces = text.replace(/\s/g, '').length
   const sentences = useMemo(() => { const matches = text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g); return matches ? matches.filter(s => s.trim()).length : 0 }, [text])
-  const paragraphs = text.trim() ? text.trim().split(/\\n\\s*\\n/).filter(p => p.trim()).length : 0
+  const paragraphs = text.trim() ? text.trim().split(/\n\s*\n/).filter(p => p.trim()).length : 0
   async function copy() {
-    await navigator.clipboard.writeText(`Words: ${words}\\nCharacters: ${characters}\\nCharacters without spaces: ${noSpaces}\\nSentences: ${sentences}\\nParagraphs: ${paragraphs}\\nReading time: ${duration(words, readingWpm)}\\nSpeaking time: ${duration(words, speakingWpm)}`)
+    await navigator.clipboard.writeText(`Words: ${words}\nCharacters: ${characters}\nCharacters without spaces: ${noSpaces}\nSentences: ${sentences}\nParagraphs: ${paragraphs}\nReading time: ${duration(words, readingWpm)}\nSpeaking time: ${duration(words, speakingWpm)}`)
     setCopied(true); window.setTimeout(() => setCopied(false), 1600)
   }
   return <div className="shell">
