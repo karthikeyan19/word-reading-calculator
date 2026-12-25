@@ -18,3 +18,48 @@
 .tool-tabs button{border:0;background:transparent;color:#69758a;padding:11px 22px;border-radius:9px;font-weight:700;cursor:pointer}
 .tool-tabs button.active{background:#fff;color:#ef6757;box-shadow:0 2px 8px #23395b12}
 @media(max-width:420px){.tool-tabs{width:100%}.tool-tabs button{flex:1;padding:11px 8px}}
+
+/* Book-inspired reading room theme */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#332820;background:#f3ecdf}
+body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f3ecdf 68%,#e9decc 100%);color:#332820}
+.shell{max-width:1120px}
+.top{border-bottom:1px solid #d9c9b2;padding-bottom:18px;margin-bottom:54px}
+.brand{font-family:'Playfair Display',serif;font-size:26px;letter-spacing:-.7px;color:#3d2b20}
+.brand span{color:#8a3f36}
+.pill{background:#e8ddcb;color:#75634e;border:1px solid #d8c8b1}
+.hero h1{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-1.5px;color:#3d2b20}
+.hero h1 span{color:#8a3f36}
+.hero p{font-family:'Libre Baskerville',serif;color:#796957;font-size:14px}
+.eyebrow{color:#956044;letter-spacing:2.4px}
+.panel,.detail{background:#fffaf1;border:1px solid #e4d6c2;border-radius:5px;box-shadow:0 8px 24px #50351a0c}
+.label{color:#806c55;letter-spacing:1.1px}
+.editor textarea{font-family:'Libre Baskerville',serif;color:#3f342b;font-size:15px;line-height:1.9}
+.editor textarea::placeholder{color:#b4a48f}
+.number{font-family:'Playfair Display',serif;color:#6f3b32}
+.statgrid div{background:#f2e9da;border:1px solid #e8dbc8;border-radius:4px}
+.statgrid strong{font-family:'Playfair Display',serif;color:#48372a}
+.statgrid small,.muted,.detail span{color:#94816b}
+.time{border-color:#e8ddce;color:#554535}
+.speed label{color:#806c55}
+.speed input{accent-color:#8a3f36}
+.tool-tabs{background:#e7dccb;border:1px solid #d8c7af;border-radius:4px}
+.tool-tabs button{font-family:'DM Sans',sans-serif;color:#806d58;border-radius:3px}
+.tool-tabs button.active{background:#fffaf1;color:#853d35;box-shadow:0 2px 5px #50351a18}
+.btn{background:#873f37;color:#fff8ec;border-radius:4px;box-shadow:0 2px 0 #5f2b26;font-weight:700}
+.btn:hover{background:#71332e}
+.secondary{background:#e9dece;color:#5e4a38;box-shadow:0 2px 0 #d0bea6}
+.secondary:hover{background:#dfd0bc}
+.reading-test{background:#fff9ee;border:1px solid #d8c5a8;box-shadow:0 12px 30px #50351a12;padding:30px}
+.reading-head h2{font-family:'Playfair Display',serif;font-size:30px;color:#3d2b20}
+.reading-head p{font-family:'Libre Baskerville',serif;color:#806e5a}
+.reading-clock{font-family:'Playfair Display',serif;color:#873f37;background:#eee2d0;border:1px solid #ddcbb1;border-radius:4px}
+.passage{font-family:'Libre Baskerville',serif;font-size:16px;line-height:2;color:#45372b;background:linear-gradient(90deg,#f1e5d1 0,#fffaf0 12px,#fffaf0 100%);border:1px solid #e3d2b8;border-left:4px solid #a77d55;border-radius:2px;padding:28px 30px;box-shadow:inset 0 0 24px #9b75400a}
+.reading-meta{font-family:'DM Sans',sans-serif;color:#917b62}
+.reading-result{background:#e8efe3;border:1px solid #cbd9c3;border-radius:4px;color:#36513a}
+.reading-result small{color:#687d60}
+.reading-result strong{font-family:'Playfair Display',serif;color:#36513a}
+.reading-result span{color:#65785e}
+.detail strong{font-family:'Playfair Display',serif;color:#573d30}
+.footer{color:#9a876e;font-family:'Libre Baskerville',serif}
+@media(max-width:600px){.reading-test{padding:20px}.passage{padding:20px 18px;font-size:14px;line-height:1.9}.hero h1{letter-spacing:-.8px}}
