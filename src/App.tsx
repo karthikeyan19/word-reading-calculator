@@ -19,7 +19,7 @@ export default function App() {
   const [elapsed, setElapsed] = useState(0)
   const [resultSeconds, setResultSeconds] = useState<number | null>(null)
   const passageWords = testPassage.trim().split(/\s+/).length
-  useEffect(() => {
+  useEffect(() => {\n    document.documentElement.setAttribute('data-theme', theme)\n    document.body.setAttribute('data-theme', theme)\n    localStorage.setItem('reading-theme', theme)\n  }, [theme])\n  useEffect(() => {
     if (startedAt === null) return
     const tick = () => setElapsed(Math.floor((Date.now() - startedAt) / 1000))
     tick()
