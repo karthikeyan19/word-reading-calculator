@@ -150,9 +150,9 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f3ecdf 68%,#e9decc
 .share-note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
 @media(max-width:520px){.score-share{padding:15px}.score-card-preview{padding:22px 18px}.score-card-meta{gap:18px}.score-card-footer{font-size:9px}}
 
-/* WordMeter brand */
+/* Scribe brand */
 .brand{display:flex;gap:0;align-items:baseline}
-.brand-word{color:var(--ink)}
-.brand-meter{color:var(--accent)}
+.brand-word{color:var(--ink);font-size:29px;letter-spacing:-1.4px}
+.brand-meter{color:var(--accent);font-size:32px}
 .score-card-brand{font-size:20px;letter-spacing:1px}
 .score-card-brand span{color:#f3cf58}
