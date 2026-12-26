@@ -39,7 +39,7 @@ export default function App() {
   const sentences = useMemo(() => { const matches = text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g); return matches ? matches.filter(s => s.trim()).length : 0 }, [text])
   const paragraphs = text.trim() ? text.trim().split(/\n\s*\n/).filter(p => p.trim()).length : 0
   const scoreWpm = resultSeconds !== null ? Math.round(passageWords / (resultSeconds / 60)) : 0
-  const scoreCaption = 'I just completed a reading speed test: ' + scoreWpm + ' WPM in ' + clock(resultSeconds ?? 0) + '! Test your reading speed: https://karthikeyan19.github.io/word-reading-calculator/'
+  const scoreCaption = 'I just completed a reading speed test: ' + scoreWpm + ' WPM in ' + clock(resultSeconds ?? 0) + '! Test your reading speed: https://wordsmeter.com/'
   function downloadScoreImage() {
     if (resultSeconds === null) return
     const canvas = document.createElement('canvas')
@@ -50,14 +50,14 @@ export default function App() {
     gradient.addColorStop(0, '#211e12'); gradient.addColorStop(1, '#49352a')
     ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 630)
     ctx.fillStyle = '#f3cf58'; ctx.fillRect(72, 76, 8, 478)
-    ctx.fillStyle = '#f7edcf'; ctx.font = '700 30px Arial'; ctx.fillText('SCRIBE', 112, 112)
+    ctx.fillStyle = '#f7edcf'; ctx.font = '700 30px Arial'; ctx.fillText('WORDSMETER', 112, 112)
     ctx.fillStyle = '#d9c9a7'; ctx.font = '500 24px Arial'; ctx.fillText('MY READING SPEED', 112, 190)
     ctx.fillStyle = '#f3cf58'; ctx.font = '800 150px Arial'; ctx.fillText(String(scoreWpm), 105, 365)
     ctx.font = '700 42px Arial'; ctx.fillText('WPM', 470, 360)
     ctx.fillStyle = '#f7edcf'; ctx.font = '500 28px Arial'
     ctx.fillText('Time: ' + clock(resultSeconds), 112, 445); ctx.fillText('Passage: ' + passageWords.toLocaleString() + ' words', 430, 445)
     ctx.fillStyle = '#d9c9a7'; ctx.font = '500 22px Arial'; ctx.fillText('Take the test yourself', 112, 535)
-    ctx.fillStyle = '#f3cf58'; ctx.font = '600 22px Arial'; ctx.fillText('karthikeyan19.github.io/word-reading-calculator', 390, 535)
+    ctx.fillStyle = '#f3cf58'; ctx.font = '600 22px Arial'; ctx.fillText('wordsmeter.com', 390, 535)
     canvas.toBlob(blob => {
       if (!blob) return
       const url = URL.createObjectURL(blob); const link = document.createElement('a')
@@ -71,7 +71,7 @@ export default function App() {
     }
     const urls = {
       x: 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(scoreCaption),
-      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://karthikeyan19.github.io/word-reading-calculator/') + '&quote=' + encodeURIComponent(scoreCaption),
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://wordsmeter.com/') + '&quote=' + encodeURIComponent(scoreCaption),
       threads: 'https://www.threads.net/intent/post?text=' + encodeURIComponent(scoreCaption)
     }
     window.open(urls[network], '_blank', 'noopener,noreferrer')
@@ -81,7 +81,7 @@ export default function App() {
     setCopied(true); window.setTimeout(() => setCopied(false), 1600)
   }
   return <div className="shell">
-    <header className="top"><div className="brand"><img className="brand-icon" src="/word-reading-calculator/scribe-icon.svg" alt="" /><span className="brand-word">scribe</span><span className="brand-meter">.</span></div><div className="header-right"><div className="theme-switch" role="group" aria-label="Choose colour theme"><button className={theme === 'white' ? 'selected' : ''} onClick={() => setTheme('white')} aria-label="White theme" title="White theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')} aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button><button className={theme === 'night' ? 'selected' : ''} onClick={() => setTheme('night')} aria-label="Night reading theme" title="Night reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg></button></div><span className="pill">Free · No sign-up</span></div></header>
+    <header className="top"><div className="brand"><img className="brand-icon" src="/wordsmeter-icon.svg" alt="" /><span className="brand-word">words</span><span className="brand-meter">meter.</span></div><div className="header-right"><div className="theme-switch" role="group" aria-label="Choose colour theme"><button className={theme === 'white' ? 'selected' : ''} onClick={() => setTheme('white')} aria-label="White theme" title="White theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')} aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button><button className={theme === 'night' ? 'selected' : ''} onClick={() => setTheme('night')} aria-label="Night reading theme" title="Night reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg></button></div><span className="pill">Free · No sign-up</span></div></header>
     <section className="hero"><h1>Word Counter</h1><p>Count words, characters and reading time.</p></section>
     <nav className="tool-tabs" aria-label="Calculator tools">
       <button className={activeTab === 'counter' ? 'active' : ''} onClick={() => setActiveTab('counter')}>Word counter</button>
@@ -115,7 +115,7 @@ export default function App() {
             <div className="score-card-kicker">MY READING SPEED</div>
             <div className="score-card-number">{scoreWpm}<small>WPM</small></div>
             <div className="score-card-meta"><span>Time <b>{clock(resultSeconds)}</b></span><span>Passage <b>{passageWords} words</b></span></div>
-            <div className="score-card-footer">Take the test yourself · karthikeyan19.github.io/word-reading-calculator</div>
+            <div className="score-card-footer">Take the test yourself · wordsmeter.com</div>
           </div>
           <button className="btn score-download" onClick={downloadScoreImage}>Download score image</button>
           <div className="share-buttons">
