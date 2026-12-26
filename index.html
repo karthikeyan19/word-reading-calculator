@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      if (location.hostname === "karthikeyan19.github.io" && location.pathname.startsWith("/word-reading-calculator")) {
+        location.replace("https://wordsmeter.com/" + location.pathname.replace(/^\/word-reading-calculator\/?/, "") + location.search + location.hash);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="WordsMeter is a free online word counter and reading speed test. Count words and characters, estimate reading and speaking time, and measure your reading speed." />
     <meta name="theme-color" content="#f3ecdf" />
