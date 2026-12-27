@@ -159,3 +159,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f3ecdf 68%,#e9decc
 
 .brand{display:flex;align-items:center;gap:9px}
 .brand-icon{width:34px;height:34px;display:block;border-radius:9px;object-fit:cover}
+
+
+/* Buy Me a Coffee support link */
+.support-link{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid #ed6758;border-radius:999px;background:#ed6758;color:#fff;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.support-link:hover{background:#d95345;border-color:#d95345}
+.support-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:520px){.support-link{min-height:31px;padding:0 10px;font-size:11px}}
