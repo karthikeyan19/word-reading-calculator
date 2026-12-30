@@ -342,77 +342,68 @@ html, body {
 }
 
 
-/* Festive string lights and subtle twinkling stars */
+/* A more polished Christmas canopy: curved cable, glowing hanging bulbs and quiet stars */
 :root[data-theme="christmas"] .shell {
   position: relative;
-  padding-top: 46px;
+  padding-top: 54px;
+  isolation: isolate;
 }
 :root[data-theme="christmas"] .shell::before {
   content: "";
   position: absolute;
   z-index: 3;
   pointer-events: none;
-  top: 9px;
-  left: 3%;
-  right: 3%;
-  height: 25px;
-  background:
-    radial-gradient(ellipse at center, #f6d56e 0 3px, #d5a83e 3.5px 5px, transparent 5.5px)
-      0 8px / 52px 18px repeat-x,
-    radial-gradient(ellipse at center, #e65b59 0 3px, #a92f3b 3.5px 5px, transparent 5.5px)
-      26px 8px / 52px 18px repeat-x,
-    linear-gradient(174deg, transparent 0 42%, #b99a5b 43% 47%, transparent 48%);
-  filter: drop-shadow(0 0 3px #f6d56e88);
-  animation: christmas-lights-glow 2.8s ease-in-out infinite alternate;
+  top: 13px;
+  left: 2%;
+  right: 2%;
+  height: 42px;
+  background-image:
+    radial-gradient(ellipse at 50% 38%, #fff8c8 0 2px, #f4d777 3px 6px, #c08c36 7px 8px, transparent 9px),
+    radial-gradient(ellipse at 50% 38%, #ffd0c4 0 2px, #e65b59 3px 6px, #a82e3b 7px 8px, transparent 9px),
+    radial-gradient(ellipse at 50% 38%, #e2f3d5 0 2px, #6fa77a 3px 6px, #32664d 7px 8px, transparent 9px),
+    linear-gradient(174deg, transparent 0 34%, #b99a5b 35% 37%, transparent 38%);
+  background-size: 76px 34px, 76px 34px, 76px 34px, 100% 32px;
+  background-position: 0 7px, 25px 7px, 50px 7px, center top;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+  filter: drop-shadow(0 2px 4px #0006);
+  animation: christmas-canopy-glow 3.8s ease-in-out infinite;
 }
 :root[data-theme="christmas"] body::after {
-  content: "✦      ✧          ✦          ✧       ✦";
+  content: "✧";
   position: fixed;
   z-index: 0;
   pointer-events: none;
-  top: 19%;
-  left: 0;
-  width: 100%;
-  color: #f4d47b;
-  font-size: 17px;
-  letter-spacing: 5vw;
-  line-height: 1.8;
-  opacity: .5;
-  text-shadow: 0 0 8px #f4d47b99;
-  animation: christmas-stars-twinkle 3.2s ease-in-out infinite alternate;
-}
-:root[data-theme="christmas"] .shell {
-  isolation: isolate;
+  top: 38%;
+  right: 7%;
+  color: #f3d37b;
+  font-size: 24px;
+  opacity: .38;
+  text-shadow: 0 0 10px #f3d37b;
+  animation: christmas-star-drift 5s ease-in-out infinite alternate;
 }
 :root[data-theme="christmas"] .shell > * {
   position: relative;
   z-index: 1;
 }
-@keyframes christmas-lights-glow {
-  0%, 100% { opacity: .78; filter: drop-shadow(0 0 2px #f6d56e66); }
-  50% { opacity: 1; filter: drop-shadow(0 0 7px #f6d56ecc); }
+@keyframes christmas-canopy-glow {
+  0%, 100% { opacity: .82; filter: drop-shadow(0 2px 3px #0005); }
+  50% { opacity: 1; filter: drop-shadow(0 0 7px #f3d37b99); }
 }
-@keyframes christmas-stars-twinkle {
-  0%, 100% { opacity: .25; transform: translateY(0); }
-  50% { opacity: .62; transform: translateY(5px); }
+@keyframes christmas-star-drift {
+  from { opacity: .18; transform: translate3d(0, 0, 0) rotate(-8deg); }
+  to { opacity: .55; transform: translate3d(-8px, 12px, 0) rotate(8deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   :root[data-theme="christmas"] .shell::before,
-  :root[data-theme="christmas"] body::after {
-    animation: none;
-  }
+  :root[data-theme="christmas"] body::after { animation: none; }
 }
 @media (max-width: 760px) {
-  :root[data-theme="christmas"] .shell { padding-top: 42px; }
+  :root[data-theme="christmas"] .shell { padding-top: 52px; }
   :root[data-theme="christmas"] .shell::before {
-    left: 4%;
-    right: 4%;
-    background-size: 44px 18px, 44px 18px, 100% 25px;
-    background-position: 0 8px, 22px 8px, center;
-  }
-  :root[data-theme="christmas"] body::after {
-    top: 28%;
-    font-size: 13px;
-    letter-spacing: 3vw;
+    left: 2%;
+    right: 2%;
+    height: 38px;
+    background-size: 62px 32px, 62px 32px, 62px 32px, 100% 30px;
+    background-position: 0 6px, 20px 6px, 40px 6px, center top;
   }
 }
