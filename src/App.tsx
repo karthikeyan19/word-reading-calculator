@@ -8,7 +8,7 @@ function duration(words: number, wpm: number) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<'white' | 'dark' | 'night' | 'christmas'>(() => (localStorage.getItem('reading-theme') as 'white' | 'dark' | 'night') || 'white')
+  const [theme, setTheme] = useState<'white' | 'dark' | 'night' | 'christmas'>(() => (localStorage.getItem('reading-theme') as 'white' | 'dark' | 'night') || 'christmas')
   const [text, setText] = useState('')
   const [readingWpm, setReadingWpm] = useState(225)
   const [speakingWpm, setSpeakingWpm] = useState(130)
