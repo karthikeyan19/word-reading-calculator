@@ -340,3 +340,79 @@ html, body {
   .theme-switch button { width: 29px; height: 29px; padding: 6px; }
   .support-link { font-size: 11px; padding: 0 9px; }
 }
+
+
+/* Festive string lights and subtle twinkling stars */
+:root[data-theme="christmas"] .shell {
+  position: relative;
+  padding-top: 46px;
+}
+:root[data-theme="christmas"] .shell::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  top: 9px;
+  left: 3%;
+  right: 3%;
+  height: 25px;
+  background:
+    radial-gradient(ellipse at center, #f6d56e 0 3px, #d5a83e 3.5px 5px, transparent 5.5px)
+      0 8px / 52px 18px repeat-x,
+    radial-gradient(ellipse at center, #e65b59 0 3px, #a92f3b 3.5px 5px, transparent 5.5px)
+      26px 8px / 52px 18px repeat-x,
+    linear-gradient(174deg, transparent 0 42%, #b99a5b 43% 47%, transparent 48%);
+  filter: drop-shadow(0 0 3px #f6d56e88);
+  animation: christmas-lights-glow 2.8s ease-in-out infinite alternate;
+}
+:root[data-theme="christmas"] body::after {
+  content: "✦      ✧          ✦          ✧       ✦";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  top: 19%;
+  left: 0;
+  width: 100%;
+  color: #f4d47b;
+  font-size: 17px;
+  letter-spacing: 5vw;
+  line-height: 1.8;
+  opacity: .5;
+  text-shadow: 0 0 8px #f4d47b99;
+  animation: christmas-stars-twinkle 3.2s ease-in-out infinite alternate;
+}
+:root[data-theme="christmas"] .shell {
+  isolation: isolate;
+}
+:root[data-theme="christmas"] .shell > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes christmas-lights-glow {
+  0%, 100% { opacity: .78; filter: drop-shadow(0 0 2px #f6d56e66); }
+  50% { opacity: 1; filter: drop-shadow(0 0 7px #f6d56ecc); }
+}
+@keyframes christmas-stars-twinkle {
+  0%, 100% { opacity: .25; transform: translateY(0); }
+  50% { opacity: .62; transform: translateY(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="christmas"] .shell::before,
+  :root[data-theme="christmas"] body::after {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  :root[data-theme="christmas"] .shell { padding-top: 42px; }
+  :root[data-theme="christmas"] .shell::before {
+    left: 4%;
+    right: 4%;
+    background-size: 44px 18px, 44px 18px, 100% 25px;
+    background-position: 0 8px, 22px 8px, center;
+  }
+  :root[data-theme="christmas"] body::after {
+    top: 28%;
+    font-size: 13px;
+    letter-spacing: 3vw;
+  }
+}
