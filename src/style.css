@@ -166,3 +166,79 @@ body{background:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f3ecdf 68%,#e9decc
 .support-link:hover{background:#d95345;border-color:#d95345}
 .support-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:520px){.support-link{min-height:31px;padding:0 10px;font-size:11px}}
+
+
+/* Seasonal Christmas theme */
+:root[data-theme="christmas"]{
+  --page:#10271f;--surface:#fbf5e9;--surface-soft:#eee5d4;
+  --ink:#263d32;--muted:#7b8578;--line:#d9cdb8;
+  --accent:#b8323e;--selected-bg:#f7e6d9;
+}
+:root[data-theme="christmas"] body{
+  background:
+    radial-gradient(circle at 12% 14%,#ffffff16 0 2px,transparent 3px),
+    radial-gradient(circle at 82% 24%,#ffffff14 0 2px,transparent 3px),
+    radial-gradient(circle at 60% 78%,#ffffff12 0 2px,transparent 3px),
+    linear-gradient(145deg,#10271f 0%,#17392d 52%,#0d211b 100%);
+  color:#f8f0df;
+}
+:root[data-theme="christmas"] .shell{color:#f8f0df}
+:root[data-theme="christmas"] .top{border-color:#b99a5b}
+:root[data-theme="christmas"] .brand{color:#fff4df}
+:root[data-theme="christmas"] .brand-word{color:#fff4df}
+:root[data-theme="christmas"] .brand-meter{color:#e7bd6b}
+:root[data-theme="christmas"] .pill{background:#244b3a;border:1px solid #52745b;color:#f4e8ce}
+:root[data-theme="christmas"] .hero h1{color:#fff4df}
+:root[data-theme="christmas"] .hero h1 span{color:#e7bd6b}
+:root[data-theme="christmas"] .hero p{color:#d5dfd0}
+:root[data-theme="christmas"] .eyebrow{color:#e7bd6b}
+:root[data-theme="christmas"] .panel,
+:root[data-theme="christmas"] .detail{
+  background:var(--surface);border:1px solid #d9c59f;color:var(--ink);
+  box-shadow:0 12px 30px #07150f55;
+}
+:root[data-theme="christmas"] .label{color:#687b69}
+:root[data-theme="christmas"] .editor textarea{background:transparent;color:#263d32}
+:root[data-theme="christmas"] .editor textarea::placeholder{color:#9a9b88}
+:root[data-theme="christmas"] .number{color:#b8323e}
+:root[data-theme="christmas"] .statgrid div{background:#f0e8d9;border:1px solid #e1d4bd}
+:root[data-theme="christmas"] .statgrid strong,
+:root[data-theme="christmas"] .detail strong{color:#244b3a}
+:root[data-theme="christmas"] .statgrid small,
+:root[data-theme="christmas"] .muted,
+:root[data-theme="christmas"] .detail span{color:#7b8578}
+:root[data-theme="christmas"] .time{border-color:#e5dac7;color:#344b3d}
+:root[data-theme="christmas"] .speed label{color:#687b69}
+:root[data-theme="christmas"] .speed input{accent-color:#b8323e}
+:root[data-theme="christmas"] .tool-tabs{background:#244b3a;border:1px solid #52745b}
+:root[data-theme="christmas"] .tool-tabs button{color:#e6eadf}
+:root[data-theme="christmas"] .tool-tabs button.active{background:#fbf5e9;color:#a52b37}
+:root[data-theme="christmas"] .btn{background:#b8323e;color:#fff8ec;box-shadow:0 2px 0 #81212b}
+:root[data-theme="christmas"] .btn:hover{background:#9f2935}
+:root[data-theme="christmas"] .secondary{background:#e9e1d2;color:#294536;box-shadow:0 2px 0 #d2c3a8}
+:root[data-theme="christmas"] .reading-test{background:#fbf5e9;border-color:#d9c59f}
+:root[data-theme="christmas"] .reading-head h2{color:#244b3a}
+:root[data-theme="christmas"] .reading-head p{color:#687b69}
+:root[data-theme="christmas"] .reading-clock{background:#eee5d4;color:#b8323e;border-color:#d9c59f}
+:root[data-theme="christmas"] .passage{background:#f0e8d9;color:#344b3d;border-color:#e1d4bd;border-left-color:#b8323e;box-shadow:none}
+:root[data-theme="christmas"] .reading-meta{color:#7b8578}
+:root[data-theme="christmas"] .reading-result{background:#e5eee2;border-color:#c6d7c0;color:#244b3a}
+:root[data-theme="christmas"] .reading-result small,
+:root[data-theme="christmas"] .reading-result strong,
+:root[data-theme="christmas"] .reading-result span{color:#244b3a}
+:root[data-theme="christmas"] .footer{color:#d5dfd0}
+:root[data-theme="christmas"] .theme-switch{background:#244b3a;border-color:#52745b}
+:root[data-theme="christmas"] .theme-switch button{color:#d5dfd0}
+:root[data-theme="christmas"] .theme-switch button.selected{background:#fbf5e9;color:#b8323e}
+:root[data-theme="christmas"] .support-link{background:#b8323e;border-color:#b8323e}
+:root[data-theme="christmas"] .support-link:hover{background:#9f2935;border-color:#9f2935}
+:root[data-theme="christmas"] .score-share{background:#fbf5e9;border-color:#d9c59f}
+:root[data-theme="christmas"] .score-share-heading h3{color:#244b3a}
+:root[data-theme="christmas"] .score-share-heading p{color:#687b69}
+:root[data-theme="christmas"] .share-btn{background:#eee5d4;border-color:#d9cdb8;color:#263d32}
+:root[data-theme="christmas"] .share-note{color:#7b8578}
+:root[data-theme="christmas"] .footer{position:relative}
+:root[data-theme="christmas"] .footer::before{content:"✦  ❄  ✦";display:block;color:#e7bd6b;font-size:18px;letter-spacing:9px;margin-bottom:12px}
+@media(max-width:520px){
+  :root[data-theme="christmas"] .top{border-bottom-color:#b99a5b}
+}
