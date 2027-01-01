@@ -1,0 +1,19 @@
+import type { CSSProperties } from 'react'
+
+export type KikiMood = 'idle' | 'reading' | 'success' | 'thinking' | 'encouraging' | 'streak'
+
+type KikiProps = {
+  mood?: KikiMood
+  size?: number
+  message?: string
+  className?: string
+}
+
+export default function Kiki({ mood = 'idle', size = 148, message, className = '' }: KikiProps) {
+  return (
+    <div className={`kiki-companion kiki-${mood} ${className}`.trim()} style={{ '--kiki-size': `${size}px` } as CSSProperties}>
+      {message && <span className="kiki-message">{message}</span>}
+      <img src="/mascot/kiki.svg" alt="Kiki, the WordsMeter kingfisher mascot" width={size} height={size} />
+    </div>
+  )
+}
