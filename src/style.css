@@ -445,3 +445,11 @@ html, body {
 :root[data-theme="white"] .hero .daily-promo{background:#fff7f4;border-color:#f0d4cd;border-left-color:var(--accent);color:var(--ink)}
 :root[data-theme="dark"] .hero .daily-promo,:root[data-theme="night"] .hero .daily-promo{background:var(--surface);border-color:var(--line);border-left-color:var(--accent);color:var(--ink)}
 @media(max-width:520px){.hero .daily-promo{margin-top:12px;padding:12px 14px;font-size:12px;text-align:left}}
+
+
+/* Daily challenge difficulty shown as a five-star rating */
+.difficulty-pill{gap:2px;text-transform:none;letter-spacing:0}
+.difficulty-star{color:#b8b9b2;font-size:15px;line-height:1}
+.difficulty-star.filled{color:#d39a2f}
+:root[data-theme="christmas"] .difficulty-star{color:#c9c1b2}
+:root[data-theme="christmas"] .difficulty-star.filled{color:#bd8730}
