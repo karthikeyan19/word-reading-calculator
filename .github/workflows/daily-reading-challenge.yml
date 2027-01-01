@@ -1,0 +1,42 @@
+name: Publish daily reading challenge
+
+on:
+  schedule:
+    # 00:00 Asia/Kolkata (UTC+05:30)
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reading-challenge
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate today's challenge
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/generate_daily_challenge.py
+      - name: Commit and publish challenge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/daily-challenge.json public/challenges/
+          if git diff --cached --quiet; then
+            echo "No daily challenge changes to publish."
+            exit 0
+          fi
+          git commit -m "Publish daily reading challenge"
+          git push
