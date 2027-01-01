@@ -438,3 +438,10 @@ html, body {
 
 .daily-challenge-copy .daily-challenge-intro{max-width:690px;margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
 :root[data-theme="christmas"] .daily-challenge-copy .daily-challenge-intro{color:#687b69}
+
+
+/* Standalone daily reading challenge highlight beneath the main heading */
+.hero .daily-promo{display:block;max-width:760px;margin:14px auto 0;padding:13px 18px;border:1px solid #d9c59f;border-left:4px solid #b8323e;border-radius:12px;background:#fbf5e9;color:#244b3a;font-size:13px;font-weight:600;line-height:1.6;box-shadow:0 8px 22px #07150f18}
+:root[data-theme="white"] .hero .daily-promo{background:#fff7f4;border-color:#f0d4cd;border-left-color:var(--accent);color:var(--ink)}
+:root[data-theme="dark"] .hero .daily-promo,:root[data-theme="night"] .hero .daily-promo{background:var(--surface);border-color:var(--line);border-left-color:var(--accent);color:var(--ink)}
+@media(max-width:520px){.hero .daily-promo{margin-top:12px;padding:12px 14px;font-size:12px;text-align:left}}
