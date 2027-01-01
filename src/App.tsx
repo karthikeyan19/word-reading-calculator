@@ -35,6 +35,18 @@ export default function App() {
   const [resultSeconds, setResultSeconds] = useState<number | null>(null)
   const passageWords = testPassage.trim().split(/\s+/).length
   useEffect(() => {
+    let cancelled = false
+    fetch('/daily-challenge.json', { cache: 'no-store' })
+      .then(response => { if (!response.ok) throw new Error('Daily challenge unavailable'); return response.json() })
+      .then((challenge: DailyChallenge) => {
+        if (cancelled || !challenge?.passage || !challenge?.date) return
+        setDailyChallenge(challenge)
+        if (testMode === 'daily' && startedAt === null) setTestPassage(challenge.passage)
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [])
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     document.body.setAttribute('data-theme', theme)
     localStorage.setItem('reading-theme', theme)
@@ -109,6 +121,18 @@ export default function App() {
     </div>
     </>}
     {activeTab === 'test' && <section className="panel reading-test">
+      <div className="daily-challenge-bar">
+        <div className="daily-challenge-copy">
+          <div className="eyebrow">{testMode === 'daily' ? 'TODAY’S DAILY CHALLENGE' : 'CUSTOM READING PRACTICE'}</div>
+          <h3>{testMode === 'daily' ? (dailyChallenge?.title ?? 'Daily reading challenge') : 'Your custom passage'}</h3>
+          {testMode === 'daily' && dailyChallenge && <p>{new Date(dailyChallenge.date + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} · Difficulty {dailyChallenge.difficulty}/5</p>}
+          {testMode === 'daily' && !dailyChallenge && <p>A fresh passage every day. Your daily challenge is loading.</p>}
+        </div>
+        <div className="daily-challenge-actions">
+          {testMode === 'custom' && dailyChallenge && <button className="btn secondary" onClick={() => { setTestMode('daily'); setTestPassage(dailyChallenge.passage); setElapsed(0); setResultSeconds(null); setStartedAt(null) }}>Today's challenge</button>}
+          {testMode === 'daily' && <span className="difficulty-pill">LEVEL {dailyChallenge?.difficulty ?? '—'}</span>}
+        </div>
+      </div>
       <div className="reading-head">
         <div><div className="eyebrow">PRACTICE & MEASURE</div><h2>Reading speed test</h2><p>Read this paragraph at your natural pace. Start the timer and stop when you finish.</p></div>
         <strong className="reading-clock">{clock(elapsed)}</strong>
