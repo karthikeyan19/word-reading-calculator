@@ -13,7 +13,12 @@ export default function Kiki({ mood = 'idle', size = 148, message, className = '
   return (
     <div className={`kiki-companion kiki-${mood} ${className}`.trim()} style={{ '--kiki-size': `${size}px` } as CSSProperties}>
       {message && <span className="kiki-message">{message}</span>}
-      <img src={mood === 'reading' ? '/mascot/kiki-reading.svg' : '/mascot/kiki.svg'} alt={mood === 'reading' ? 'Kiki putting on reading glasses' : 'Kiki, the WordsMeter kingfisher mascot'} width={size} height={size} />
+      <img
+        src={mood === 'reading' ? '/mascot/kiki-reading.svg' : mood === 'success' || mood === 'streak' ? '/mascot/kiki-celebration.svg' : '/mascot/kiki.svg'}
+        alt={mood === 'reading' ? 'Kiki putting on reading glasses' : mood === 'success' || mood === 'streak' ? 'Kiki celebrating with wings spread wide' : 'Kiki, the WordsMeter kingfisher mascot'}
+        width={size}
+        height={size}
+      />
     </div>
   )
 }
