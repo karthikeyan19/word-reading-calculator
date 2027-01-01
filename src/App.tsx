@@ -5,6 +5,25 @@ const readingPassage = "A good book can take us to places we have never visited 
 
 type DailyChallenge = { date: string; title: string; difficulty: number; passage: string; wordCount?: number };
 
+function istDateKey(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
+}
+
+function previousDateKey(dateKey: string) {
+  const date = new Date(`${dateKey}T00:00:00+05:30`)
+  date.setDate(date.getDate() - 1)
+  return istDateKey(date)
+}
+
+function readSavedStreak() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('wordsmeter-kiki-streak-v1') || '{}')
+    return typeof saved.count === 'number' && typeof saved.lastDate === 'string' ? saved : { count: 0, lastDate: '' }
+  } catch {
+    return { count: 0, lastDate: '' }
+  }
+}
+
 function duration(words: number, wpm: number) {
   const seconds = Math.ceil(words / Math.max(1, wpm) * 60)
   return seconds < 60 ? `${seconds} sec` : `${Math.floor(seconds / 60)} min${seconds % 60 ? ` ${seconds % 60} sec` : ''}`
@@ -34,6 +53,8 @@ export default function App() {
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [elapsed, setElapsed] = useState(0)
   const [resultSeconds, setResultSeconds] = useState<number | null>(null)
+  const [thinking, setThinking] = useState(false)
+  const [dailyStreak, setDailyStreak] = useState(() => readSavedStreak().count as number)
   const passageWords = testPassage.trim().split(/\s+/).length
   useEffect(() => {
     let cancelled = false
@@ -67,7 +88,25 @@ export default function App() {
   const sentences = useMemo(() => { const matches = text.trim().match(/[^.!?]+[.!?]+|[^.!?]+$/g); return matches ? matches.filter(s => s.trim()).length : 0 }, [text])
   const paragraphs = text.trim() ? text.trim().split(/\n\s*\n/).filter(p => p.trim()).length : 0
   const scoreWpm = resultSeconds !== null ? Math.round(passageWords / (resultSeconds / 60)) : 0
+  const kikiMood = startedAt !== null ? 'reading' : resultSeconds !== null ? (testMode === 'daily' && dailyStreak >= 2 ? 'streak' : 'success') : thinking ? 'thinking' : (activeTab === 'counter' && text.trim() ? 'encouraging' : 'idle')
+  const kikiMessage = startedAt !== null ? 'You’ve got this!' : resultSeconds !== null ? (kikiMood === 'streak' ? `🔥 ${dailyStreak}-day streak!` : 'Wonderful reading!') : thinking ? 'Let’s get ready…' : activeTab === 'test' ? 'Ready when you are!' : text.trim() ? 'Great words!' : 'Ready to grow?'
   const scoreCaption = 'I just completed a reading speed test: ' + scoreWpm + ' WPM in ' + clock(resultSeconds ?? 0) + '! Test your reading speed: https://wordsmeter.com/'
+  function showThinking() {
+    setThinking(true)
+    window.setTimeout(() => setThinking(false), 1400)
+  }
+  function recordDailyCompletion() {
+    if (testMode !== 'daily') return
+    const today = istDateKey()
+    const saved = readSavedStreak()
+    if (saved.lastDate === today) {
+      setDailyStreak(saved.count)
+      return
+    }
+    const nextCount = saved.lastDate === previousDateKey(today) ? saved.count + 1 : 1
+    localStorage.setItem('wordsmeter-kiki-streak-v1', JSON.stringify({ count: nextCount, lastDate: today }))
+    setDailyStreak(nextCount)
+  }
   function downloadScoreImage() {
     if (resultSeconds === null) return
     const canvas = document.createElement('canvas')
@@ -110,13 +149,13 @@ export default function App() {
   }
   return <div className="shell">
     <header className="top"><div className="brand"><img className="brand-icon" src="/wordsmeter-icon.svg" alt="" /><span className="brand-word">words</span><span className="brand-meter">meter.</span></div><div className="header-right"><a className="support-link" href="https://buymeacoffee.com/karthikeyana" target="_blank" rel="noopener noreferrer" aria-label="Support WordsMeter on Buy Me a Coffee">☕ Support</a><div className="theme-switch" role="group" aria-label="Choose colour theme"><button className={theme === 'white' ? 'selected' : ''} onClick={() => setTheme('white')} aria-label="White theme" title="White theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button className={theme === 'dark' ? 'selected' : ''} onClick={() => setTheme('dark')} aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button><button className={theme === 'night' ? 'selected' : ''} onClick={() => setTheme('night')} aria-label="Night reading theme" title="Night reading theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 5.5V21m4-14h8m-8 4h8"/></svg></button><button className={theme === 'christmas' ? 'selected' : ''} onClick={() => setTheme('christmas')} aria-label="Christmas theme" title="Christmas theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 9.5 7h5L12 2Zm-4 6-3 5h14l-3-5H8Zm-4 7-2 4h20l-2-4H4Zm6 5v2h4v-2"/></svg></button></div><span className="pill">Free · No sign-up</span></div></header>
-    <section className="hero"><div className="hero-inner"><div className="hero-copy"><h1>Word Counter</h1><p>Count words, characters and reading time.</p><p className="daily-promo">Build your reading speed one day at a time. Take a fresh challenge daily, track your words per minute (WPM), and watch your progress improve with consistent practice.</p></div><Kiki mood="encouraging" size={156} message="Ready to grow?" /></div></section>
+    <section className="hero"><div className="hero-inner"><div className="hero-copy"><h1>Word Counter</h1><p>Count words, characters and reading time.</p><p className="daily-promo">Build your reading speed one day at a time. Take a fresh challenge daily, track your words per minute (WPM), and watch your progress improve with consistent practice.</p></div><Kiki mood={kikiMood} size={156} message={kikiMessage} /></div></section>
     <nav className="tool-tabs" aria-label="Calculator tools">
-      <button className={activeTab === 'counter' ? 'active' : ''} onClick={() => setActiveTab('counter')}>Word counter</button>
-      <button className={activeTab === 'test' ? 'active' : ''} onClick={() => setActiveTab('test')}>Reading test</button>
+      <button className={activeTab === 'counter' ? 'active' : ''} onClick={() => { setActiveTab('counter'); showThinking() }}>Word counter</button>
+      <button className={activeTab === 'test' ? 'active' : ''} onClick={() => { setActiveTab('test'); showThinking() }}>Reading test</button>
     </nav>
     {activeTab === 'counter' && <>
-    <div className="layout"><section className="panel editor"><div className="label">Your text</div><textarea value={text} onChange={e => setText(e.target.value)} placeholder="Start typing or paste your text here…" spellCheck /><div className="muted">{characters.toLocaleString()} characters · Text stays in your browser</div><div className="editor-actions"><button className="btn" disabled={!text.trim()} onClick={() => { setTestMode('custom'); setTestPassage(text.trim()); setElapsed(0); setResultSeconds(null); setStartedAt(null); setActiveTab('test') }}>Create reading test</button></div></section>
+    <div className="layout"><section className="panel editor"><div className="label">Your text</div><textarea value={text} onChange={e => setText(e.target.value)} placeholder="Start typing or paste your text here…" spellCheck /><div className="muted">{characters.toLocaleString()} characters · Text stays in your browser</div><div className="editor-actions"><button className="btn" disabled={!text.trim()} onClick={() => { setTestMode('custom'); setTestPassage(text.trim()); setElapsed(0); setResultSeconds(null); setStartedAt(null); setActiveTab('test'); showThinking() }}>Create reading test</button></div></section>
       <aside className="stats"><section className="panel"><div className="label">WORD COUNT</div><div className="number">{words.toLocaleString()}</div><div className="muted">words in your text</div><div className="statgrid"><div><strong>{characters.toLocaleString()}</strong><small>Characters</small></div><div><strong>{noSpaces.toLocaleString()}</strong><small>No spaces</small></div></div></section>
         <section className="panel"><div className="label">TIME ESTIMATES</div><div className="time"><span>Reading time</span><strong>{duration(words, readingWpm)}</strong></div><div className="speed"><label>Reading speed <b>{readingWpm} WPM</b></label><input type="range" min="100" max="500" step="5" value={readingWpm} onChange={e => setReadingWpm(Number(e.target.value))}/></div><div className="time"><span>Speaking time</span><strong>{duration(words, speakingWpm)}</strong></div><div className="speed"><label>Speaking speed <b>{speakingWpm} WPM</b></label><input type="range" min="80" max="220" step="5" value={speakingWpm} onChange={e => setSpeakingWpm(Number(e.target.value))}/></div></section></aside>
     </div>
@@ -142,8 +181,8 @@ export default function App() {
       <div className="reading-meta">{passageWords} words</div>
       <div className="reading-actions">
         {startedAt === null
-          ? <button className="btn" onClick={() => { setElapsed(0); setResultSeconds(null); setStartedAt(Date.now()) }}>{resultSeconds === null ? 'Start reading' : 'Try again'}</button>
-          : <button className="btn" onClick={() => { const seconds = Math.max(1, Math.ceil((Date.now() - startedAt) / 1000)); setElapsed(seconds); setResultSeconds(seconds); setStartedAt(null) }}>Finish reading</button>}
+          ? <button className="btn" onClick={() => { setElapsed(0); setResultSeconds(null); setStartedAt(Date.now()); setThinking(false) }}>{resultSeconds === null ? 'Start reading' : 'Try again'}</button>
+          : <button className="btn" onClick={() => { const seconds = Math.max(1, Math.ceil((Date.now() - startedAt) / 1000)); setElapsed(seconds); setResultSeconds(seconds); setStartedAt(null); recordDailyCompletion() }}>Finish reading</button>}
         {resultSeconds !== null && <button className="btn secondary" onClick={() => { setElapsed(0); setResultSeconds(null) }}>Reset</button>}
       </div>
       {resultSeconds !== null && <>
