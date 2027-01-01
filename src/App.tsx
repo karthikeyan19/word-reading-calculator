@@ -113,23 +113,40 @@ export default function App() {
     canvas.width = 1200; canvas.height = 630
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    const gradient = ctx.createLinearGradient(0, 0, 1200, 630)
-    gradient.addColorStop(0, '#211e12'); gradient.addColorStop(1, '#49352a')
-    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 630)
-    ctx.fillStyle = '#f3cf58'; ctx.fillRect(72, 76, 8, 478)
-    ctx.fillStyle = '#f7edcf'; ctx.font = '700 30px Arial'; ctx.fillText('WORDSMETER', 112, 112)
-    ctx.fillStyle = '#d9c9a7'; ctx.font = '500 24px Arial'; ctx.fillText('MY READING SPEED', 112, 190)
-    ctx.fillStyle = '#f3cf58'; ctx.font = '800 150px Arial'; ctx.fillText(String(scoreWpm), 105, 365)
-    ctx.font = '700 42px Arial'; ctx.fillText('WPM', 470, 360)
-    ctx.fillStyle = '#f7edcf'; ctx.font = '500 28px Arial'
-    ctx.fillText('Time: ' + clock(resultSeconds), 112, 445); ctx.fillText('Passage: ' + passageWords.toLocaleString() + ' words', 430, 445)
-    ctx.fillStyle = '#d9c9a7'; ctx.font = '500 22px Arial'; ctx.fillText('Take the test yourself', 112, 535)
-    ctx.fillStyle = '#f3cf58'; ctx.font = '600 22px Arial'; ctx.fillText('wordsmeter.com', 390, 535)
-    canvas.toBlob(blob => {
-      if (!blob) return
-      const url = URL.createObjectURL(blob); const link = document.createElement('a')
-      link.href = url; link.download = 'my-reading-speed-score.png'; link.click(); URL.revokeObjectURL(url)
-    }, 'image/png')
+    const mascot = new Image()
+    mascot.onload = () => {
+      const gradient = ctx.createLinearGradient(0, 0, 1200, 630)
+      gradient.addColorStop(0, '#173b30'); gradient.addColorStop(1, '#0d211b')
+      ctx.fillStyle = gradient; ctx.fillRect(0, 0, 1200, 630)
+      ctx.fillStyle = '#e7bd6b'; ctx.fillRect(64, 68, 8, 494)
+      ctx.fillStyle = '#fff4df'; ctx.font = '800 42px Georgia'; ctx.fillText('words', 105, 112)
+      ctx.fillStyle = '#e7bd6b'; ctx.fillText('meter.', 235, 112)
+      ctx.fillStyle = '#d5dfd0'; ctx.font = '700 22px Arial'; ctx.fillText('MY READING SPEED', 105, 190)
+      ctx.fillStyle = '#f3cf58'; ctx.font = '800 142px Arial'; ctx.fillText(String(scoreWpm), 98, 360)
+      ctx.font = '700 40px Arial'; ctx.fillText('WPM', 380, 355)
+      ctx.fillStyle = '#fff4df'; ctx.font = '500 25px Arial'
+      ctx.fillText('Time: ' + clock(resultSeconds), 105, 440)
+      ctx.fillText('Passage: ' + passageWords.toLocaleString() + ' words', 340, 440)
+      ctx.fillStyle = '#d5dfd0'; ctx.font = '500 22px Arial'; ctx.fillText('Take the test yourself · wordsmeter.com', 105, 535)
+      ctx.drawImage(mascot, 710, 130, 410, 450)
+      canvas.toBlob(blob => {
+        if (!blob) return
+        const url = URL.createObjectURL(blob); const link = document.createElement('a')
+        link.href = url; link.download = 'my-wordsmeter-reading-score.png'; link.click(); URL.revokeObjectURL(url)
+      }, 'image/png')
+    }
+    mascot.onerror = () => {
+      ctx.fillStyle = '#173b30'; ctx.fillRect(0, 0, canvas.width, canvas.height)
+      ctx.fillStyle = '#fff4df'; ctx.font = '800 42px Georgia'; ctx.fillText('words meter.', 100, 110)
+      ctx.fillStyle = '#f3cf58'; ctx.font = '800 130px Arial'; ctx.fillText(scoreWpm + ' WPM', 100, 330)
+      ctx.fillStyle = '#fff4df'; ctx.font = '24px Arial'; ctx.fillText('Take the test yourself · wordsmeter.com', 100, 520)
+      canvas.toBlob(blob => {
+        if (!blob) return
+        const url = URL.createObjectURL(blob); const link = document.createElement('a')
+        link.href = url; link.download = 'my-wordsmeter-reading-score.png'; link.click(); URL.revokeObjectURL(url)
+      }, 'image/png')
+    }
+    mascot.src = '/mascot/kiki-celebration.svg'
   }
   function shareScore(network: 'x' | 'facebook' | 'threads' | 'instagram') {
     if (network === 'instagram') {
@@ -190,11 +207,11 @@ export default function App() {
         <section className="score-share">
           <div className="score-share-heading"><div><div className="eyebrow">YOUR RESULT CARD</div><h3>Share your reading score</h3><p>Preview your score card, then download it or share your result.</p></div></div>
           <div className="score-card-preview">
-            <div className="score-card-brand">SCRIBE<span>.</span></div>
+            <div className="score-card-brand">words <span>meter.</span></div>
             <div className="score-card-kicker">MY READING SPEED</div>
             <div className="score-card-number">{scoreWpm}<small>WPM</small></div>
             <div className="score-card-meta"><span>Time <b>{clock(resultSeconds)}</b></span><span>Passage <b>{passageWords} words</b></span></div>
-            <div className="score-card-footer">Take the test yourself · wordsmeter.com</div>
+            <div className="score-card-footer">Take the test yourself · wordsmeter.com</div><img className="score-card-kiki" src="/mascot/kiki-celebration.svg" alt="Kiki celebrating with wings spread" />
           </div>
           <button className="btn score-download" onClick={downloadScoreImage}>Download score image</button>
           <div className="share-buttons">
