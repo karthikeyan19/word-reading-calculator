@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 
 const readingPassage = "A good book can take us to places we have never visited and introduce us to people we may never meet. Reading regularly helps us learn new ideas, improve our vocabulary, and understand the world from different perspectives. Even a few minutes of focused reading each day can become a valuable habit. The important thing is to choose something that interests you and enjoy the process without rushing through every page.";
 
+type DailyChallenge = { date: string; title: string; difficulty: number; passage: string; wordCount?: number };
+
 function duration(words: number, wpm: number) {
   const seconds = Math.ceil(words / Math.max(1, wpm) * 60)
   return seconds < 60 ? `${seconds} sec` : `${Math.floor(seconds / 60)} min${seconds % 60 ? ` ${seconds % 60} sec` : ''}`
@@ -26,6 +28,8 @@ export default function App() {
   const [copied, setCopied] = useState(false)
   const [activeTab, setActiveTab] = useState<'counter' | 'test'>('counter')
   const [testPassage, setTestPassage] = useState(readingPassage)
+  const [testMode, setTestMode] = useState<'daily' | 'custom'>('daily')
+  const [dailyChallenge, setDailyChallenge] = useState<DailyChallenge | null>(null)
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [elapsed, setElapsed] = useState(0)
   const [resultSeconds, setResultSeconds] = useState<number | null>(null)
@@ -99,7 +103,7 @@ export default function App() {
       <button className={activeTab === 'test' ? 'active' : ''} onClick={() => setActiveTab('test')}>Reading test</button>
     </nav>
     {activeTab === 'counter' && <>
-    <div className="layout"><section className="panel editor"><div className="label">Your text</div><textarea value={text} onChange={e => setText(e.target.value)} placeholder="Start typing or paste your text here…" spellCheck /><div className="muted">{characters.toLocaleString()} characters · Text stays in your browser</div><div className="editor-actions"><button className="btn" disabled={!text.trim()} onClick={() => { setTestPassage(text.trim()); setElapsed(0); setResultSeconds(null); setStartedAt(null); setActiveTab('test') }}>Create reading test</button></div></section>
+    <div className="layout"><section className="panel editor"><div className="label">Your text</div><textarea value={text} onChange={e => setText(e.target.value)} placeholder="Start typing or paste your text here…" spellCheck /><div className="muted">{characters.toLocaleString()} characters · Text stays in your browser</div><div className="editor-actions"><button className="btn" disabled={!text.trim()} onClick={() => { setTestMode('custom'); setTestPassage(text.trim()); setElapsed(0); setResultSeconds(null); setStartedAt(null); setActiveTab('test') }}>Create reading test</button></div></section>
       <aside className="stats"><section className="panel"><div className="label">WORD COUNT</div><div className="number">{words.toLocaleString()}</div><div className="muted">words in your text</div><div className="statgrid"><div><strong>{characters.toLocaleString()}</strong><small>Characters</small></div><div><strong>{noSpaces.toLocaleString()}</strong><small>No spaces</small></div></div></section>
         <section className="panel"><div className="label">TIME ESTIMATES</div><div className="time"><span>Reading time</span><strong>{duration(words, readingWpm)}</strong></div><div className="speed"><label>Reading speed <b>{readingWpm} WPM</b></label><input type="range" min="100" max="500" step="5" value={readingWpm} onChange={e => setReadingWpm(Number(e.target.value))}/></div><div className="time"><span>Speaking time</span><strong>{duration(words, speakingWpm)}</strong></div><div className="speed"><label>Speaking speed <b>{speakingWpm} WPM</b></label><input type="range" min="80" max="220" step="5" value={speakingWpm} onChange={e => setSpeakingWpm(Number(e.target.value))}/></div></section></aside>
     </div>
