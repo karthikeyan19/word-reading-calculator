@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Deploy the daily challenge after its 00:00 IST publication job.
+    - cron: "0 19 * * *"
 
 permissions:
   contents: read
