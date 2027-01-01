@@ -421,3 +421,16 @@ html, body {
     letter-spacing: 2vw;
   }
 }
+
+
+/* Daily reading challenge — integrated into the existing Reading Test panel */
+.daily-challenge-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-2px 0 22px;padding:17px 19px;border:1px solid var(--line);border-radius:13px;background:var(--surface-soft)}
+.daily-challenge-copy{min-width:0}
+.daily-challenge-copy .eyebrow{margin-bottom:6px}
+.daily-challenge-copy h3{margin:0;color:var(--ink);font:700 19px Manrope,sans-serif}
+.daily-challenge-copy p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.daily-challenge-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.difficulty-pill{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+:root[data-theme="christmas"] .daily-challenge-bar{background:#eee5d4;border-color:#d9c59f}
+:root[data-theme="christmas"] .daily-challenge-copy h3{color:#244b3a}
+@media(max-width:520px){.daily-challenge-bar{align-items:flex-start;flex-direction:column;padding:15px}.daily-challenge-actions{width:100%;justify-content:flex-start}}
