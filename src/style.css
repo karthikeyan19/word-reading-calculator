@@ -487,3 +487,24 @@ html, body {
   border-color:#d9c59f;
   border-left-color:#b8323e;
 }
+
+
+/* Kiki's expressions change with the reading journey */
+.kiki-companion img{transform-origin:50% 72%}
+.kiki-reading img{animation:kiki-reading-bob 1.35s ease-in-out infinite}
+.kiki-success img{animation:kiki-celebrate .72s ease-in-out 3}
+.kiki-thinking img{animation:kiki-thinking 1.4s ease-in-out}
+.kiki-encouraging img{animation:kiki-encourage 2s ease-in-out infinite}
+.kiki-streak img{animation:kiki-streak 1s ease-in-out 3}
+.kiki-reading .kiki-message{background:#eaf5ff;color:#175b91;border-color:#a9d7f2}
+.kiki-success .kiki-message{background:#eaf7e8;color:#246c37;border-color:#b8dfb5}
+.kiki-thinking .kiki-message{background:#fff3d9;color:#80551b;border-color:#e8ce91}
+.kiki-streak .kiki-message{background:#fff0d2;color:#8a4a13;border-color:#e9bd67}
+@keyframes kiki-reading-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes kiki-celebrate{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-13px) rotate(-7deg) scale(1.04)}70%{transform:translateY(-5px) rotate(7deg) scale(1.02)}}
+@keyframes kiki-thinking{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg) translateY(-3px)}70%{transform:rotate(6deg) translateY(-2px)}}
+@keyframes kiki-encourage{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes kiki-streak{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-12px) rotate(-8deg)}50%{transform:translateY(-3px) rotate(8deg)}75%{transform:translateY(-9px) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){
+  .kiki-reading img,.kiki-success img,.kiki-thinking img,.kiki-encouraging img,.kiki-streak img{animation:none}
+}
