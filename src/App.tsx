@@ -45,7 +45,7 @@ export default function App() {
       })
       .catch(() => {})
     return () => { cancelled = true }
-  }, [])
+  }, [testMode, startedAt])
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
     document.body.setAttribute('data-theme', theme)
