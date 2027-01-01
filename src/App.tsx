@@ -127,6 +127,8 @@ export default function App() {
           <h3>{testMode === 'daily' ? (dailyChallenge?.title ?? 'Daily reading challenge') : 'Your custom passage'}</h3>
           {testMode === 'daily' && dailyChallenge && <p>{new Date(dailyChallenge.date + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} · Difficulty {dailyChallenge.difficulty}/5</p>}
           {testMode === 'daily' && !dailyChallenge && <p>A fresh passage every day. Your daily challenge is loading.</p>}
+          {testMode === 'daily' && <p className="daily-challenge-intro">Build your reading speed one day at a time. Take a fresh challenge daily, track your words per minute (WPM), and watch your progress improve with consistent practice.</p>}
+          {testMode === 'custom' && <p className="daily-challenge-intro">Practise with your own passage, or switch back to today’s daily challenge.</p>}
         </div>
         <div className="daily-challenge-actions">
           {testMode === 'custom' && dailyChallenge && <button className="btn secondary" onClick={() => { setTestMode('daily'); setTestPassage(dailyChallenge.passage); setElapsed(0); setResultSeconds(null); setStartedAt(null) }}>Today's challenge</button>}
