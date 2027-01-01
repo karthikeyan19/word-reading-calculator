@@ -123,7 +123,7 @@ export default function App() {
     {activeTab === 'test' && <section className="panel reading-test">
       <div className="daily-challenge-bar">
         <div className="daily-challenge-copy">
-          <div className="eyebrow">{testMode === 'daily' ? 'TODAY’S DAILY CHALLENGE' : 'CUSTOM READING PRACTICE'}</div>
+          <div className="eyebrow">{testMode === 'daily' ? 'DAILY CHALLENGE' : 'CUSTOM READING PRACTICE'}</div>
           <h3>{testMode === 'daily' ? (dailyChallenge?.title ?? 'Daily reading challenge') : 'Your custom passage'}</h3>
           {testMode === 'daily' && dailyChallenge && <p>{new Date(dailyChallenge.date + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>}
           {testMode === 'daily' && !dailyChallenge && <p>A fresh passage every day. Your daily challenge is loading.</p>}
