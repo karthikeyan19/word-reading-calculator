@@ -125,12 +125,12 @@ export default function App() {
         <div className="daily-challenge-copy">
           <div className="eyebrow">{testMode === 'daily' ? 'TODAY’S DAILY CHALLENGE' : 'CUSTOM READING PRACTICE'}</div>
           <h3>{testMode === 'daily' ? (dailyChallenge?.title ?? 'Daily reading challenge') : 'Your custom passage'}</h3>
-          {testMode === 'daily' && dailyChallenge && <p>{new Date(dailyChallenge.date + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} · Difficulty {dailyChallenge.difficulty}/5</p>}
+          {testMode === 'daily' && dailyChallenge && <p>{new Date(dailyChallenge.date + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>}
           {testMode === 'daily' && !dailyChallenge && <p>A fresh passage every day. Your daily challenge is loading.</p>}
         </div>
         <div className="daily-challenge-actions">
           {testMode === 'custom' && dailyChallenge && <button className="btn secondary" onClick={() => { setTestMode('daily'); setTestPassage(dailyChallenge.passage); setElapsed(0); setResultSeconds(null); setStartedAt(null) }}>Today's challenge</button>}
-          {testMode === 'daily' && <span className="difficulty-pill">LEVEL {dailyChallenge?.difficulty ?? '—'}</span>}
+          {testMode === 'daily' && <span className="difficulty-pill" aria-label={`Difficulty ${dailyChallenge?.difficulty ?? 0} out of 5`}>Difficulty&nbsp; {Array.from({ length: 5 }, (_, i) => <span key={i} aria-hidden="true" className={i < (dailyChallenge?.difficulty ?? 0) ? 'difficulty-star filled' : 'difficulty-star'}>★</span>)}</span>}
         </div>
       </div>
       <div className="reading-head">
