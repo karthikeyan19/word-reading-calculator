@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" role="img" aria-labelledby="title desc">
+  <title id="title">Kiki the WordsMeter kingfisher</title>
+  <desc id="desc">A friendly blue and orange kingfisher with large expressive eyes, aviator goggles and a red scarf marked with a W.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39b9f1"/><stop offset="1" stop-color="#1264b7"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ffad45"/><stop offset="1" stop-color="#ee6b22"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#eadfc9"/></linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ef6658"/><stop offset="1" stop-color="#b92f3e"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#b8792e"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <ellipse cx="211" cy="426" rx="115" ry="17" fill="#18354a" opacity=".14" filter="url(#shadow)"/>
+  <g class="kiki-body">
+    <!-- tail feathers -->
+    <path d="M116 326 58 369q-8 8 3 12l82-24m-31-20-67 17q-9 4-2 13l85-2" fill="#1764ad" stroke="#104c8a" stroke-width="5" stroke-linejoin="round"/>
+    <!-- wings -->
+    <g class="kiki-wing kiki-wing-left">
+      <path d="M125 266Q58 244 48 303q-4 35 47 48 37 8 62-29Z" fill="url(#blue)" stroke="#104c8a" stroke-width="5"/>
+      <path d="M76 286q23 1 48 23m-55-3q27 2 51 24m-39-42q20 1 38 17" fill="none" stroke="#8ed9f8" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+    </g>
+    <g class="kiki-wing kiki-wing-right">
+      <path d="M292 265q66-28 82 31 9 34-41 52-37 11-61-18Z" fill="url(#blue)" stroke="#104c8a" stroke-width="5"/>
+      <path d="M344 284q-22 3-46 27m54-7q-27 3-50 27m38-43q-20 3-37 20" fill="none" stroke="#8ed9f8" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+    </g>
+    <!-- body -->
+    <path d="M125 262q-4-82 82-96 98-10 111 91l-9 106q-7 62-91 65-90 1-96-67Z" fill="url(#blue)" stroke="#104c8a" stroke-width="6"/>
+    <path d="M153 302q-3-76 58-92 64-11 79 71l-4 91q-8 45-65 48-64-3-68-49Z" fill="url(#orange)"/>
+    <path d="M171 307q4-48 41-61 39-9 54 37l-1 89q-5 37-42 40-44-2-49-40Z" fill="url(#cream)"/>
+    <!-- head -->
+    <path d="M102 173q-2-111 103-132 115-22 147 79 25 80-35 139-45 44-116 25-96-25-99-111Z" fill="url(#blue)" stroke="#104c8a" stroke-width="6"/>
+    <path d="M112 181q-1-66 51-95 11 51 2 91-8 37-37 57-16-21-16-53Z" fill="#f28a32"/>
+    <path d="M317 112q38 35 24 91-8 30-33 46-20-22-21-55-1-43 30-82Z" fill="#f28a32"/>
+    <!-- face mask -->
+    <path d="M128 190q13-63 72-66 27-1 44 20 25-23 55-9 39 17 43 68-2 71-72 89-64 16-112-24-34-29-30-78Z" fill="url(#cream)"/>
+    <!-- eyes -->
+    <g class="kiki-eyes">
+      <ellipse cx="190" cy="193" rx="35" ry="42" fill="#fff"/>
+      <ellipse cx="279" cy="190" rx="35" ry="42" fill="#fff"/>
+      <ellipse cx="198" cy="199" rx="20" ry="27" fill="#563b2b"/>
+      <ellipse cx="271" cy="196" rx="20" ry="27" fill="#563b2b"/>
+      <ellipse cx="202" cy="202" rx="11" ry="17" fill="#171b24"/>
+      <ellipse cx="275" cy="199" rx="11" ry="17" fill="#171b24"/>
+      <circle cx="207" cy="188" r="7" fill="#fff"/>
+      <circle cx="280" cy="185" r="7" fill="#fff"/>
+      <path d="M158 153q30-20 57-1m31-3q29-17 54 2" fill="none" stroke="#104c8a" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <!-- beak -->
+    <path d="M238 218q56-26 145-7-45 34-117 39-22 1-28-12Z" fill="#24384b" stroke="#162b3d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M251 232q52 4 112-12-47 27-103 29Z" fill="#ef8b47"/>
+    <!-- goggles band -->
+    <path d="M117 116q-1-47 46-58 27-5 53 12m22-9q31-20 62-5 36 17 34 55" fill="none" stroke="#8c542a" stroke-width="14" stroke-linecap="round"/>
+    <!-- goggles -->
+    <g fill="#8a5a32" stroke="#5d3c27" stroke-width="5">
+      <rect x="129" y="45" width="82" height="59" rx="25" transform="rotate(-13 170 74)"/>
+      <rect x="229" y="38" width="82" height="59" rx="25" transform="rotate(9 270 67)"/>
+    </g>
+    <g fill="#9ed9f2" fill-opacity=".65" stroke="#ffe0a0" stroke-width="5">
+      <rect x="139" y="54" width="62" height="40" rx="18" transform="rotate(-13 170 74)"/>
+      <rect x="239" y="47" width="62" height="40" rx="18" transform="rotate(9 270 67)"/>
+    </g>
+    <path d="m151 61 22-8m77 3 20 5" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <!-- scarf -->
+    <path d="M125 271q73 35 171-3l28 30q-85 60-194 9Z" fill="url(#scarf)" stroke="#a92a39" stroke-width="5"/>
+    <path d="M293 291q38 13 58 45l-9 53q-31-18-55-49Z" fill="url(#scarf)" stroke="#a92a39" stroke-width="5" stroke-linejoin="round"/>
+    <path d="m168 294 9 10m18-3 8 10m80-23 10 8" stroke="#ffb0a1" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <text x="218" y="311" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#fff4dc">W</text>
+    <!-- feet -->
+    <path d="M176 401q-7 17-31 20-14 2-14 12 2 9 49 7l31-9m54-31q2 17 27 21 15 2 14 12-2 9-50 7l-30-9" fill="#e98a37" stroke="#a95a24" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <style>
+    .kiki-body{transform-origin:210px 250px;animation:kiki-bob 3.2s ease-in-out infinite}
+    .kiki-wing-left{transform-origin:125px 285px;animation:kiki-wing 3.2s ease-in-out infinite}
+    .kiki-wing-right{transform-origin:300px 285px;animation:kiki-wing 3.2s ease-in-out infinite reverse}
+    .kiki-eyes{animation:kiki-blink 5.5s infinite}
+    @keyframes kiki-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+    @keyframes kiki-wing{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+    @keyframes kiki-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+    @media(prefers-reduced-motion:reduce){.kiki-body,.kiki-wing-left,.kiki-wing-right,.kiki-eyes{animation:none}}
+  </style>
+</svg>
