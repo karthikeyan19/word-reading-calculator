@@ -45,8 +45,8 @@
       <path d="M158 153q30-20 57-1m31-3q29-17 54 2" fill="none" stroke="#104c8a" stroke-width="8" stroke-linecap="round"/>
     </g>
     <!-- beak -->
-    <path d="M238 218q56-26 145-7-45 34-117 39-22 1-28-12Z" fill="#24384b" stroke="#162b3d" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M251 232q52 4 112-12-47 27-103 29Z" fill="#ef8b47"/>
+    <path d="M239 243q56-25 145-7-45 34-117 39-22 1-28-12Z" fill="#24384b" stroke="#162b3d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M251 257q52 4 112-12-47 27-103 29Z" fill="#ef8b47"/>
     <!-- goggles band -->
     <path d="M117 116q-1-47 46-58 27-5 53 12m22-9q31-20 62-5 36 17 34 55" fill="none" stroke="#8c542a" stroke-width="14" stroke-linecap="round"/>
     <!-- goggles -->
