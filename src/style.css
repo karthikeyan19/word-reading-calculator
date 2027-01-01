@@ -453,3 +453,28 @@ html, body {
 .difficulty-star.filled{color:#d39a2f}
 :root[data-theme="christmas"] .difficulty-star{color:#c9c1b2}
 :root[data-theme="christmas"] .difficulty-star.filled{color:#bd8730}
+
+
+/* Kiki — friendly reading companion */
+.hero-inner{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,54px);max-width:900px;margin:0 auto}
+.hero-copy{flex:1;min-width:0}
+.hero-copy .daily-promo{max-width:760px}
+.kiki-companion{position:relative;display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:flex-end;width:var(--kiki-size);min-width:0}
+.kiki-companion img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 12px 12px #07150f24)}
+.kiki-message{position:relative;z-index:1;margin-bottom:-4px;padding:8px 13px;border:1px solid #d9c59f;border-radius:14px;background:#fff8e9;color:#244b3a;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 5px 15px #07150f16}
+.kiki-message::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:inherit;border-right:1px solid #d9c59f;border-bottom:1px solid #d9c59f;transform:translateX(-50%) rotate(45deg)}
+.kiki-encouraging .kiki-message{border-color:#e5c27c}
+:root[data-theme="white"] .kiki-message{background:#fff7f4;color:#26344b;border-color:#f0d4cd}
+:root[data-theme="dark"] .kiki-message,:root[data-theme="night"] .kiki-message{background:var(--surface);color:var(--ink);border-color:var(--line)}
+@media(max-width:620px){
+  .hero-inner{gap:8px;align-items:center}
+  .hero-copy{flex:1 1 auto}
+  .hero-copy .daily-promo{text-align:left}
+  .kiki-companion{width:clamp(88px,25vw,122px)}
+  .kiki-message{font-size:10px;padding:6px 8px}
+}
+@media(max-width:390px){
+  .hero-inner{gap:2px}
+  .kiki-companion{width:84px}
+  .kiki-message{white-space:normal;text-align:center;max-width:90px}
+}
