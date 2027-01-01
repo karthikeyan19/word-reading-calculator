@@ -478,3 +478,12 @@ html, body {
   .kiki-companion{width:84px}
   .kiki-message{white-space:normal;text-align:center;max-width:90px}
 }
+
+
+/* Ensure the daily promo remains readable on the Christmas theme */
+:root[data-theme="christmas"] .hero .daily-promo{
+  color:#244b3a;
+  background:#fbf5e9;
+  border-color:#d9c59f;
+  border-left-color:#b8323e;
+}
